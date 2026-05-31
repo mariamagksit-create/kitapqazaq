@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitapQazaq | Электронды кітаптар</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <span>📖</span>
+        <h1>KitapQazaq</h1>
+      </div>
+
+      <nav>
+        <a class="active" href="#">🏠 Басты бет</a>
+        <a href="#books">📚 Кітаптар</a>
+        <a href="#audio">🎧 Аудиокітаптар</a>
+        <a href="#ai">🤖 AI көмекші</a>
+      </nav>
+
+      
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="searchInput" type="text" placeholder="Кітап, автор немесе жанр іздеу..." />
+        </div>
+
+        <button class="user-profile-btn" onclick="window.location.href='profile.html'">
+          <img src="images/profile.jpg" alt="profile">
+          <span>Мариям</span>
+        </button>
+      </header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <span class="badge">Қазақ тіліндегі электронды кітапхана</span>
+          <h2>Білімге құштар жаныңа серік</h2>
+          <p>
+            Қазақ тіліндегі электронды кітаптар мен аудиокітаптарды бір платформада оқыңыз,
+            тыңдаңыз және AI көмекші арқылы кітап таңдаңыз.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#books">Кітаптарды шолу</a>
+            <a class="outline" href="#ai">AI көмекші</a>
+          </div>
+        </div>
+
+        <div class="hero-book">
+          <div class="glow"></div>
+          <div class="book-icon">📚</div>
+          <p>40+ кітап</p>
+          <p>Аудио формат</p>
+          <p>AI ұсыныс</p>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div><h3>40+</h3><p>Кітап</p></div>
+        <div><h3>7</h3><p>Аудиокітап</p></div>
+        <div><h3>15+</h3><p>Автор</p></div>
+        <div><h3>24/7</h3><p>AI көмекші</p></div>
+      </section>
+
+      <section class="dashboard">
+        <div class="dash-card">
+          <span>📖</span>
+          <h3>8</h3>
+          <p>Оқылған кітап</p>
+        </div>
+
+        <div class="dash-card">
+          <span>🎧</span>
+          <h3>3</h3>
+          <p>Тыңдалған аудио</p>
+        </div>
+
+        <div class="dash-card">
+          <span>🔥</span>
+          <h3>120</h3>
+          <p>Оқу минуттары</p>
+        </div>
+
+        <div class="dash-card">
+          <span>⭐</span>
+          <h3>4.9</h3>
+          <p>Орташа рейтинг</p>
+        </div>
+      </section>
+
+      <section class="genres">
+        <h2>Жанрлар бойынша кітаптар</h2>
+
+        <div class="genre-list">
+          <button onclick="filterGenre('Барлығы')">Барлығы</button>
+          <button onclick="filterGenre('Роман')">Роман</button>
+          <button onclick="filterGenre('Тарихи')">Тарихи</button>
+          <button onclick="filterGenre('Философия')">Философия</button>
+          <button onclick="filterGenre('Махаббат')">Махаббат</button>
+          <button onclick="filterGenre('IT')">IT</button>
+          <button onclick="filterGenre('Ертегі')">Ертегі</button>
+        </div>
+      </section>
+
+      <section id="books" class="section">
+        <div class="section-title">
+          <h2>Ұсынылатын кітаптар</h2>
+          <p>Қазақ әдебиеті мен пайдалы кітаптар жинағы</p>
+        </div>
+
+        <div class="book-grid" id="bookGrid"></div>
+      </section>
+
+       <section class="audio-section" id="audio">
+        <div class="audio-hero">
+          <div>
+            <span class="audio-badge">🎧 Audio Library</span>
+            <h2>Қолжетімді аудиокітаптар</h2>
+            <p>
+              Қазіргі уақытта платформада аудио нұсқасы дайын кітаптар ғана көрсетіледі.
+              Тыңдау батырмасын басқанда кітаптың жеке бетіне өтесіз.
+            </p>
+          </div>
+
+          <div class="audio-count">
+            <strong id="audioCount">0</strong>
+            <span>аудиокітап</span>
+          </div>
+        </div>
+
+        <div class="audio-grid" id="audioGrid"></div>
+      </section>
+
+     
+<section class="games-section" id="games">
+  <div class="section-title">
+    <h2>Интерактивті ойындар</h2>
+    <p>Кітап оқу процесін қызықты ететін арнайы ойындар бөлімі</p>
+  </div>
+
+  <div class="games-menu">
+    <div class="game-big-card quiz-card">
+      <div class="game-number">01</div>
+      <span>📚</span>
+      <h3>Кітап викторинасы</h3>
+      <p>Сипаттамаға қарап дұрыс кітапты таңдаңыз.</p>
+      <button onclick="openGame('quiz')">Бастау</button>
+    </div>
+
+    <div class="game-big-card author-card">
+      <div class="game-number">02</div>
+      <span>✍️</span>
+      <h3>Авторды тап</h3>
+      <p>Кітап атауына қарап оның авторын анықтаңыз.</p>
+      <button onclick="openGame('author')">Бастау</button>
+    </div>
+
+    <div class="game-big-card genre-card">
+      <div class="game-number">03</div>
+      <span>🎭</span>
+      <h3>Жанрды тап</h3>
+      <p>Кітаптың қай жанрға жататынын таңдаңыз.</p>
+      <button onclick="openGame('genre')">Бастау</button>
+    </div>
+  </div>
+
+  <div class="game-playground" id="gamePlayground">
+    <button class="game-close" onclick="closeGame()">×</button>
+
+    <div class="game-header">
+      <span id="gameIcon">🎮</span>
+      <div>
+        <h3 id="gameTitle">Ойын таңдаңыз</h3>
+        <div id="gameQuestion">
+         Жоғарыдағы ойындардың бірін бастаңыз.
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-grid" id="answerGrid"></div>
+    <div class="game-result" id="gameResult"></div>
+
+    <div class="game-footer">
+      <div>Ұпай: <b id="score">0</b></div>
+      <button onclick="nextGameQuestion()">Келесі сұрақ</button>
+    </div>
+  </div>
+</section>
+
+      <section id="ai" class="ai-section">
+        <div class="ai-info">
+          <h2>AI кітап көмекшісі</h2>
+          <p>
+            Қандай кітап оқу керегін білмей тұрсыз ба?
+            AI көмекші сізге қызығушылығыңызға қарай кітап ұсынады.
+          </p>
+          <button id="aiSuggestBtn">Маған кітап ұсын</button>
+        </div>
+
+        <div class="chat-box">
+          <div class="chat-header">
+            <span>🤖</span>
+            <div>
+              <h3>KitapBot</h3>
+              <p>Онлайн</p>
+            </div>
+          </div>
+
+          <div class="messages" id="messages">
+            <div class="bot-message">
+              Сәлем! Мен сізге қазақ тіліндегі кітап таңдауға көмектесемін.
+            </div>
+          </div>
+
+          <div class="chat-input">
+            <input id="chatInput" type="text" placeholder="Сұрағыңызды жазыңыз..." />
+            <button id="sendBtn">➤</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="auth-card">
+      <button class="close" id="closeLogin">×</button>
+
+      <div class="auth-left">
+        <span class="auth-badge">KitapQazaq</span>
+        <h2>Қайта оралуыңызбен</h2>
+        <p>
+          Жеке кітапханаңызға кіріп, оқу прогресіңізді,
+          аудиокітаптарыңызды және таңдаулы кітаптарыңызды басқарыңыз.
+        </p>
+
+        <div class="auth-features">
+          <div>📖 PDF оқу</div>
+          <div>🎧 Аудио тыңдау</div>
+          <div>📊 Жеке статистика</div>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <h3>Кіру</h3>
+        <p>Аккаунтыңыз арқылы жалғастырыңыз</p>
+
+        <label>Email</label>
+        <input type="email" placeholder="example@mail.com">
+
+        <label>Құпия сөз</label>
+        <input type="password" placeholder="••••••••">
+
+        <div class="auth-options">
+          <span>Есте сақтау</span>
+          <a href="#">Құпия сөзді ұмыттыңыз ба?</a>
+        </div>
+
+        <button class="modal-btn">Кіру</button>
+        <small>Аккаунтыңыз жоқ па? <b>Тіркелу</b></small>
+      </div>
+    </div>
+  </div>
+
+  <script src="books.js"></script>
+  <script src="script.js"></script>
+
+
+  <section class="section features-section">
+  <div class="section-title">
+    <h2>✨ Платформа мүмкіндіктері</h2>
+    <p>KitapQazaq қолданушыларына арналған негізгі функциялар</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <span>📖</span>
+      <h3>PDF оқу</h3>
+      <p>Кітаптарды жеке бет арқылы ашып, электронды форматта оқуға болады.</p>
+    </div>
+
+    <div class="feature-card">
+      <span>🎧</span>
+      <h3>Аудио тыңдау</h3>
+      <p>Қолжетімді аудиокітаптарды сайт ішінде тікелей тыңдау мүмкіндігі бар.</p>
+    </div>
+
+    <div class="feature-card">
+      <span>❤️</span>
+      <h3>Таңдаулылар</h3>
+      <p>Ұнаған кітаптарды профиль бетінде сақтап, кейін қайта ашуға болады.</p>
+    </div>
+
+    <div class="feature-card">
+      <span>🎮</span>
+      <h3>Ойындар</h3>
+      <p>Кітап, автор және жанр бойынша интерактивті сұрақтарға жауап беруге болады.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="books">
+  
+</section>
+
+</body>
+</html>
